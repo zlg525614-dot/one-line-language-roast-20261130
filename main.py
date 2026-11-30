@@ -1,15 +1,19 @@
-from pathlib import Path
 import os
+from pathlib import Path
 
-ROAST = 'Go bans the ternary operator for readability, then makes you format dates by reciting "Jan 2, 2006 at 3:04pm" like an alibi.'
+ROAST = (
+    "TypeScript blocks your illegal type cast\u2014then its own compiler error "
+    "leans in and whispers, \"Just launder it through 'unknown' first.\""
+)
+
+OUTPUT_DIR = Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
 
 
 def main() -> None:
-    output_dir = Path("/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / "entry.txt"
-    output_file.write_text(f"{ROAST}\n", encoding="utf-8")
-    os.chmod(output_file, 0o644)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(f"{ROAST}\n", encoding="utf-8")
+    os.chmod(OUTPUT_FILE, 0o644)
     print(ROAST)
 
 
